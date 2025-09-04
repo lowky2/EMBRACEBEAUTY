@@ -1,0 +1,512 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100..900&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Shadcn/UI Base Colors - Refined Pink, White, Black, Grey Theme */
+  --color-background: #FFFFFF; /* Pure white background */
+  --color-foreground: #2D2D2D; /* Dark grey text */
+
+  --color-card: #FFFFFF;
+  --color-card-foreground: #2D2D2D;
+
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #2D2D2D;
+
+  --color-primary: #F8E8ED; /* Light luxurious pink */
+  --color-primary-foreground: #2D2D2D; /* Dark grey text */
+
+  --color-secondary: transparent; /* Button Secondary */
+  --color-secondary-foreground: #FFFFFF; /* White text */
+
+  --color-muted: #F8F8F8; /* Light grey */
+  --color-muted-foreground: #6B6B6B; /* Medium grey */
+
+  --color-accent: #F8E8ED; /* Light luxurious pink */
+  --color-accent-foreground: #2D2D2D; /* Dark grey */
+
+  --color-destructive: #ef4444; /* Default red, not explicitly in design but good to have */
+  --color-destructive-foreground: #FFFFFF;
+
+  --color-border: #E0E0E0; /* Light grey border */
+  --color-input: #FFFFFF;
+  --color-ring: #F8E8ED; /* Light luxurious pink */
+
+  /* Chart colors - keeping Shadcn defaults as no specific chart colors are provided */
+  --color-chart-1: #e67e22;
+  --color-chart-2: #2d8659;
+  --color-chart-3: #1e3a5f;
+  --color-chart-4: #f1c40f;
+  --color-chart-5: #e74c3c;
+
+  /* Sidebar colors - keeping Shadcn defaults as no specific sidebar is in design */
+  --color-sidebar: #f7f7f7;
+  --color-sidebar-foreground: #404040;
+  --color-sidebar-primary: #1a1a1a;
+  --color-sidebar-primary-foreground: #fafafa;
+  --color-sidebar-accent: #f0f0f0;
+  --color-sidebar-accent-foreground: #1a1a1a;
+  --color-sidebar-border: #d4d4d8;
+  --color-sidebar-ring: #3b82f6;
+
+  /* Shadcn/UI Radii - Keeping defaults */
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  /* Shadcn/UI Animations - Keeping defaults */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  /* Custom Design Tokens - Refined Pink, White, Black, Grey Theme */
+  --color-dark-section-background: #2D2D2D; /* Dark grey for dark sections */
+  --color-primary-text: #FFFFFF; /* White text on dark backgrounds */
+  --color-secondary-text: #2D2D2D; /* Dark grey text on light backgrounds */
+  --color-accent-text: #6B6B6B; /* Medium grey for accents */
+  --color-luxurious-pink: #F8E8ED; /* Light luxurious pink */
+  --color-luxurious-pink-darker: #E8C8D4; /* Slightly darker luxurious pink */
+
+  --font-display: "Cormorant Garamond", serif; /* Brand Name, Hero Headline */
+  --font-body: "Inter", sans-serif; /* Section Headers, Subheadings, Body, Buttons, Navigation */
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+}
+
+@layer utilities {
+  body {
+    font-family: var(--font-body);
+  }
+}
+
+@layer base {
+  :root {
+    /* Shadcn/UI Base Colors - Mapped to custom tokens */
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --card: var(--color-card);
+    --card-foreground: var(--color-card-foreground);
+    --popover: var(--color-popover);
+    --popover-foreground: var(--color-popover-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-accent-foreground);
+    --destructive: var(--color-destructive);
+    --destructive-foreground: var(--color-destructive-foreground);
+    --border: var(--color-border);
+    --input: var(--color-input);
+    --ring: var(--color-ring);
+
+    /* Chart colors */
+    --chart-1: var(--color-chart-1);
+    --chart-2: var(--color-chart-2);
+    --chart-3: var(--color-chart-3);
+    --chart-4: var(--color-chart-4);
+    --chart-5: var(--color-chart-5);
+
+    /* Sidebar colors */
+    --sidebar-background: var(--color-sidebar);
+    --sidebar-foreground: var(--color-sidebar-foreground);
+    --sidebar-primary: var(--color-sidebar-primary);
+    --sidebar-primary-foreground: var(--color-sidebar-primary-foreground);
+    --sidebar-accent: var(--color-sidebar-accent);
+    --sidebar-accent-foreground: var(--color-sidebar-accent-foreground);
+    --sidebar-border: var(--color-sidebar-border);
+    --sidebar-ring: var(--color-sidebar-ring);
+
+    /* Radius */
+    --radius: var(--radius-lg);
+  }
+
+  /* No dark theme detected, so no .dark block is generated */
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-body); /* Default to body font, specific overrides below */
+    color: var(--color-secondary-text);
+  }
+
+  /* Typography Scale */
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  /* Brand Name/Logo */
+  .text-brand {
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* Hero Headline */
+  .text-hero-headline {
+    font-family: var(--font-display);
+    font-size: 72px; /* Adjust as needed for responsiveness */
+    font-style: italic;
+    color: var(--color-primary-text);
+  }
+
+  /* Section Headers */
+  .text-section-header {
+    font-family: var(--font-body);
+    font-size: 36px;
+    font-weight: 500; /* Medium weight */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* Subheadings */
+  .text-subheading {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 500; /* Medium weight */
+    color: var(--color-accent-text);
+  }
+
+  /* Body Text */
+  .text-body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400; /* Regular weight */
+    line-height: 1.6;
+    color: var(--color-secondary-text);
+  }
+
+  /* Button Text */
+  .text-button {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500; /* Medium weight */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Navigation */
+  .text-navigation {
+    font-family: var(--font-body);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
+
+/* Custom grainy background pattern */
+.grainy-bg {
+  background-color: #F8F8F8;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(248, 232, 237, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(248, 232, 237, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(248, 232, 237, 0.05) 0%, transparent 50%);
+  background-size: 100px 100px, 150px 150px, 200px 200px;
+  background-position: 0 0, 50px 50px, 100px 100px;
+}
+
+/* Custom grainy grey background for testimonials */
+.grainy-grey-bg {
+  background-color: #F5F5F7;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(248, 232, 237, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(139, 139, 139, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(248, 232, 237, 0.1) 0%, transparent 50%);
+  background-size: 120px 120px, 180px 180px, 220px 220px;
+  background-position: 0 0, 60px 60px, 110px 110px;
+}
+
+/* Custom cursor styles */
+.custom-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  width: 32px;
+  height: 32px;
+  background-image: url('/images/cursor-icon.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              filter 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Cursor spinning animation */
+.cursor-spin {
+  animation: cursorSpin 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes cursorSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: rotate(180deg) scale(1.3);
+    opacity: 0.9;
+  }
+  40% {
+    transform: rotate(360deg) scale(1.2);
+    opacity: 0.8;
+  }
+  60% {
+    transform: rotate(540deg) scale(1.1);
+    opacity: 0.7;
+  }
+  80% {
+    transform: rotate(720deg) scale(1.05);
+    opacity: 0.6;
+  }
+  100% {
+    transform: rotate(900deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Enhanced cursor states */
+.custom-cursor.hover {
+  transform: translate(-16px, -16px) scale(1.2);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.custom-cursor.clicking {
+  transform: translate(-16px, -16px) scale(0.9);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Hero icon animations */
+.animate-spin-float {
+  animation: spin 12s linear infinite, float 4s ease-in-out infinite;
+}
+
+/* Rotation animation */
+@keyframes spin {
+  from { 
+    transform: rotate(0deg); 
+  }
+  to { 
+    transform: rotate(360deg); 
+  }
+}
+
+/* Floating up & down animation */
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0); 
+  }
+  50% { 
+    transform: translateY(-20px); 
+  }
+}
+
+/* Cards or panels inside odd (pink) sections */
+main > section:nth-of-type(odd) .card {
+  background: rgba(255,255,255,0.08);
+  color: var(--text-on-rose);
+}
+
+/* Pink Theme Variables */
+:root {
+  --rose-1: #d38c9d; /* light rose */
+  --rose-2: #a55166; /* deep rose */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* text colors for contrast */
+  --text-on-rose: var(--white);
+  --text-on-white: var(--rose-2);
+
+  /* accents & borders */
+  --accent: var(--rose-2);
+  --muted-border: rgba(0,0,0,0.08);
+}
+
+/* Pink Theme - Alternating Section Backgrounds */
+/* ODD sections: pink bg + white text */
+main > section:nth-of-type(odd) {
+  background: var(--rose-1);
+  color: var(--text-on-rose);
+}
+
+/* EVEN sections: white bg + pink text */
+main > section:nth-of-type(even) {
+  background: var(--white);
+  color: var(--text-on-white);
+}
+
+/* Ensure headings, paragraphs, small text inherit correctly */
+main > section * {
+  color: inherit;
+}
+
+/* Links */
+a { 
+  color: inherit; 
+}
+
+a:hover, a:focus { 
+  text-decoration: underline; 
+}
+
+/* Buttons (generic) */
+.button, button, [type="button"], [type="submit"] {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+/* Strong CTA style that adapts to background */
+main > section:nth-of-type(odd) .button,
+main > section:nth-of-type(odd) button {
+  background: var(--rose-2);
+  color: var(--white);
+  border-color: var(--rose-2);
+}
+
+main > section:nth-of-type(odd) .button:hover,
+main > section:nth-of-type(odd) button:hover {
+  filter: brightness(0.95);
+}
+
+main > section:nth-of-type(even) .button,
+main > section:nth-of-type(even) button {
+  background: var(--white);
+  color: var(--rose-2);
+  border-color: var(--rose-2);
+}
+
+main > section:nth-of-type(even) .button:hover,
+main > section:nth-of-type(even) button:hover {
+  background: var(--rose-1);
+  color: var(--white);
+  border-color: var(--rose-1);
+}
+
+/* Header and footer styling */
+header, .site-header {
+  background: var(--rose-1);
+  color: var(--text-on-rose);
+}
+
+header a { 
+  color: var(--text-on-rose); 
+}
+
+footer, .site-footer {
+  background: var(--rose-1);
+  color: var(--text-on-rose);
+}
+
+footer a { 
+  color: var(--text-on-rose); 
+}
+
+/* Forms and inputs */
+input, select, textarea {
+  background: var(--white);
+  color: var(--rose-2);
+  border: 1px solid var(--muted-border);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--rose-2);
+  outline-offset: 2px;
+}
+
+/* Portfolio/Service section specific styling */
+.portfolio-service-section {
+  background: var(--rose-1);
+  color: var(--text-on-rose);
+}
+
+.portfolio-service-section * {
+  color: inherit;
+}
+
+.portfolio-service-section .bg-white {
+  background: rgba(255,255,255,0.08) !important;
+}
+
+.portfolio-service-section .text-dark-section {
+  color: var(--text-on-rose) !important;
+}
+
+.portfolio-service-section .bg-accent {
+  background: var(--rose-2) !important;
+}
+
+.portfolio-service-section .text-accent-foreground {
+  color: var(--white) !important;
+}
